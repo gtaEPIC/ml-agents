@@ -1,11 +1,11 @@
-using Unity.Sentis;
+
 using UnityEngine.Assertions;
 
 namespace Unity.MLAgents.Inference
 {
     static class DynamicTensorShapeExtensions
     {
-        public static int[] ToArray(this DynamicTensorShape shape)
+        public static int[] ToArray(this Unity.InferenceEngine.DynamicTensorShape shape)
         {
             var shapeOut = new int[shape.rank];
 

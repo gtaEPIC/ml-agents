@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Unity.Sentis;
+
 using Unity.MLAgents.Sensors;
 
 namespace Unity.MLAgents.Inference
@@ -57,7 +57,7 @@ namespace Unity.MLAgents.Inference
             {
                 return;
             }
-            var model = (Model)sentisModel;
+            var model = (Unity.InferenceEngine.Model)sentisModel;
             using var modelInfo = new SentisModelInfo(model, deterministicInference);
 
             m_ApiVersion = modelInfo.Version;

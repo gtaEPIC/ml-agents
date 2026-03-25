@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using UnityEngine;
-using Unity.Sentis;
+
 using Unity.MLAgents.Inference;
 
 namespace Unity.MLAgents.Sensors
@@ -45,7 +45,7 @@ namespace Unity.MLAgents.Sensors
 
         byte[] m_EmptyCompressedObservation;
         int[] m_CompressionMapping;
-        TensorShape m_TensorShape;
+        Unity.InferenceEngine.TensorShape m_TensorShape;
         int[,,] m_TensorIndex;
 
         /// <summary>
@@ -95,7 +95,7 @@ namespace Unity.MLAgents.Sensors
             if (m_WrappedSpec.Rank != 1)
             {
                 var wrappedShape = m_WrappedSpec.Shape;
-                m_TensorShape = new TensorShape(0, wrappedShape[0], wrappedShape[1], wrappedShape[2]);
+                m_TensorShape = new Unity.InferenceEngine.TensorShape(0, wrappedShape[0], wrappedShape[1], wrappedShape[2]);
             }
 
             if (m_WrappedSpec.Rank == 3)

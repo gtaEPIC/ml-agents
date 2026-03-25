@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Unity.Sentis;
+
 using Unity.MLAgents.Inference;
 using UnityEngine;
-using DeviceType = Unity.Sentis.DeviceType;
+using DeviceType = Unity.InferenceEngine.DeviceType;
 
 namespace Unity.MLAgents.Sensors
 {
@@ -18,7 +18,7 @@ namespace Unity.MLAgents.Sensors
         TensorProxy m_Proxy;
         int m_Batch;
 
-        TensorShape m_TensorShape;
+        Unity.InferenceEngine.TensorShape m_TensorShape;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ObservationWriter"/> class.
@@ -51,15 +51,15 @@ namespace Unity.MLAgents.Sensors
 
             if (shape.Length == 1)
             {
-                m_TensorShape = new TensorShape(m_Batch, shape[0]);
+                m_TensorShape = new Unity.InferenceEngine.TensorShape(m_Batch, shape[0]);
             }
             else if (shape.Length == 2)
             {
-                m_TensorShape = new TensorShape(new[] { m_Batch, 1, shape[0], shape[1] });
+                m_TensorShape = new Unity.InferenceEngine.TensorShape(new[] { m_Batch, 1, shape[0], shape[1] });
             }
             else
             {
-                m_TensorShape = new TensorShape(m_Batch, shape[0], shape[1], shape[2]);
+                m_TensorShape = new Unity.InferenceEngine.TensorShape(m_Batch, shape[0], shape[1], shape[2]);
             }
         }
 
@@ -94,7 +94,7 @@ namespace Unity.MLAgents.Sensors
                 {
                     m_Proxy.data.CompleteAllPendingOperations();
 
-                    ((Tensor<float>)m_Proxy.data)[m_Batch, index + m_Offset] = value;
+                    ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, index + m_Offset] = value;
                 }
             }
         }
@@ -116,7 +116,7 @@ namespace Unity.MLAgents.Sensors
                 {
                     m_Proxy.data.CompleteAllPendingOperations();
 
-                    ((Tensor<float>)m_Proxy.data)[m_Batch, ch, w] = value;
+                    ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, ch, w] = value;
                 }
             }
         }
@@ -155,7 +155,7 @@ namespace Unity.MLAgents.Sensors
                 {
                     m_Proxy.data.CompleteAllPendingOperations();
 
-                    ((Tensor<float>)m_Proxy.data)[m_Batch, ch + m_Offset, h, w] = value;
+                    ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, ch + m_Offset, h, w] = value;
                 }
             }
         }
@@ -182,7 +182,7 @@ namespace Unity.MLAgents.Sensors
                 for (var index = 0; index < data.Count; index++)
                 {
                     var val = data[index];
-                    ((Tensor<float>)m_Proxy.data)[m_Batch, index + m_Offset + writeOffset] = val;
+                    ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, index + m_Offset + writeOffset] = val;
                 }
             }
         }
@@ -204,9 +204,9 @@ namespace Unity.MLAgents.Sensors
             {
                 m_Proxy.data.CompleteAllPendingOperations();
 
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 0] = vec.x;
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 1] = vec.y;
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 2] = vec.z;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 0] = vec.x;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 1] = vec.y;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 2] = vec.z;
             }
         }
 
@@ -228,10 +228,10 @@ namespace Unity.MLAgents.Sensors
             {
                 m_Proxy.data.CompleteAllPendingOperations();
 
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 0] = vec.x;
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 1] = vec.y;
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 2] = vec.z;
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 3] = vec.w;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 0] = vec.x;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 1] = vec.y;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 2] = vec.z;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 3] = vec.w;
             }
         }
 
@@ -253,10 +253,10 @@ namespace Unity.MLAgents.Sensors
             {
                 m_Proxy.data.CompleteAllPendingOperations();
 
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 0] = quat.x;
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 1] = quat.y;
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 2] = quat.z;
-                ((Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 3] = quat.w;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 0] = quat.x;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 1] = quat.y;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 2] = quat.z;
+                ((Unity.InferenceEngine.Tensor<float>)m_Proxy.data)[m_Batch, m_Offset + writeOffset + 3] = quat.w;
             }
         }
     }

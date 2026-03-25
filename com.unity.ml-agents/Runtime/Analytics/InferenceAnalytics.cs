@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Diagnostics;
-using Unity.Sentis;
+using Unity.InferenceEngine;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Inference;
 using Unity.MLAgents.Policies;
@@ -48,7 +48,7 @@ namespace Unity.MLAgents.Analytics
         /// <summary>
         /// Models that we've already sent events for.
         /// </summary>
-        private static HashSet<ModelAsset> s_SentModels;
+        private static HashSet<Unity.InferenceEngine.ModelAsset> s_SentModels;
 #endif
 
         static bool EnableAnalytics()
@@ -66,7 +66,7 @@ namespace Unity.MLAgents.Analytics
             }
             if (s_EventRegistered && s_SentModels == null)
             {
-                s_SentModels = new HashSet<ModelAsset>();
+                s_SentModels = new HashSet<Unity.InferenceEngine.ModelAsset>();
             }
 
 #else  // no editor, no analytics
@@ -97,7 +97,7 @@ namespace Unity.MLAgents.Analytics
         /// <param name="actuators">List of IActuators for the Agent. Used to generate information about the action space.</param>
         [Conditional("MLA_UNITY_ANALYTICS_MODULE")]
         public static void InferenceModelSet(
-            ModelAsset nnModel,
+            Unity.InferenceEngine.ModelAsset nnModel,
             string behaviorName,
             InferenceDevice inferenceDevice,
             IList<ISensor> sensors,
@@ -143,7 +143,7 @@ namespace Unity.MLAgents.Analytics
         /// <param name="actuators"></param>
         /// <returns>`InferenceEvent` from the input model.</returns>
         internal static InferenceEvent GetEventForModel(
-            ModelAsset nnModel,
+            Unity.InferenceEngine.ModelAsset nnModel,
             string behaviorName,
             InferenceDevice inferenceDevice,
             IList<ISensor> sensors,
@@ -151,7 +151,7 @@ namespace Unity.MLAgents.Analytics
             IList<IActuator> actuators
         )
         {
-            var sentisModel = ModelLoader.Load(nnModel);
+            var sentisModel = Unity.InferenceEngine.ModelLoader.Load(nnModel);
             using var sentisModelInfo = new SentisModelInfo(sentisModel);
             var inferenceEvent = new InferenceEvent();
 
@@ -203,7 +203,7 @@ namespace Unity.MLAgents.Analytics
         /// </summary>
         /// <param name="sentisModel"></param>
         /// <returns>The total model weight size in bytes.</returns>
-        static long GetModelWeightSize(Model sentisModel)
+        static long GetModelWeightSize(Unity.InferenceEngine.Model sentisModel)
         {
             long totalWeightsSizeInBytes = 0;
             for (var c = 0; c < sentisModel.constants.Count; c++)
@@ -260,7 +260,7 @@ namespace Unity.MLAgents.Analytics
         /// </summary>
         /// <param name="sentisModel"></param>
         /// <returns>The hash of the model's layer data.</returns>
-        static string GetModelHash(Model sentisModel)
+        static string GetModelHash(Unity.InferenceEngine.Model sentisModel)
         {
             var hash = new MLAgentsHash128();
 

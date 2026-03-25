@@ -1,4 +1,4 @@
-using Unity.Sentis;
+
 using Unity.MLAgents.Inference;
 
 namespace Unity.MLAgents.Sensors
@@ -82,7 +82,7 @@ namespace Unity.MLAgents.Sensors
         /// <returns>True if the generated observation for the provided sensor equal the expected values, False if not.</returns>
         public static bool CompareObservation(ISensor sensor, float[,,] expected, out string errorMessage)
         {
-            var tensorShape = new TensorShape(0, expected.GetLength(0), expected.GetLength(1), expected.GetLength(2));
+            var tensorShape = new Unity.InferenceEngine.TensorShape(0, expected.GetLength(0), expected.GetLength(1), expected.GetLength(2));
             var numExpected = tensorShape.Height() * tensorShape.Width() * tensorShape.Channels();
             const float fill = -1337f;
             var output = new float[numExpected];

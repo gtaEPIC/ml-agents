@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.MLAgents.Inference.Utils;
 using Unity.MLAgents.Actuators;
-using Unity.Sentis;
+
 using UnityEngine;
 
 namespace Unity.MLAgents.Inference
@@ -44,7 +44,7 @@ namespace Unity.MLAgents.Inference
 
                     for (var j = 0; j < actionSize; j++)
                     {
-                        continuousBuffer[j] = ((Tensor<float>)tensorProxy.data)[agentIndex, j];
+                        continuousBuffer[j] = ((Unity.InferenceEngine.Tensor<float>)tensorProxy.data)[agentIndex, j];
                     }
                 }
 
@@ -89,7 +89,7 @@ namespace Unity.MLAgents.Inference
 
                     for (var j = 0; j < actionSize; j++)
                     {
-                        discreteBuffer[j] = ((Tensor<int>)tensorProxy.data)[agentIndex, j];
+                        discreteBuffer[j] = ((Unity.InferenceEngine.Tensor<int>)tensorProxy.data)[agentIndex, j];
                     }
                 }
 
@@ -168,7 +168,7 @@ namespace Unity.MLAgents.Inference
 
             for (var cls = 0; cls < branchSize; ++cls)
             {
-                maxProb = Mathf.Max(((Tensor<float>)logProbs.data)[batch, cls + channelOffset], maxProb);
+                maxProb = Mathf.Max(((Unity.InferenceEngine.Tensor<float>)logProbs.data)[batch, cls + channelOffset], maxProb);
             }
 
             // Sum the log probabilities and compute CDF
@@ -176,7 +176,7 @@ namespace Unity.MLAgents.Inference
 
             for (var cls = 0; cls < branchSize; ++cls)
             {
-                sumProb += Mathf.Exp(((Tensor<float>)logProbs.data)[batch, cls + channelOffset] - maxProb);
+                sumProb += Mathf.Exp(((Unity.InferenceEngine.Tensor<float>)logProbs.data)[batch, cls + channelOffset] - maxProb);
                 m_CdfBuffer[cls] = sumProb;
             }
         }
@@ -217,7 +217,7 @@ namespace Unity.MLAgents.Inference
 
                 for (var j = 0; j < memorySize; j++)
                 {
-                    memory[j] = ((Tensor<float>)tensorProxy.data)[agentIndex, 0, j];
+                    memory[j] = ((Unity.InferenceEngine.Tensor<float>)tensorProxy.data)[agentIndex, 0, j];
                 }
 
                 m_Memories[agentId] = memory;

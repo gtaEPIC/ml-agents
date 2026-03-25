@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Unity.Sentis;
+using Unity.InferenceEngine;
 using UnityEngine.Profiling;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Policies;
@@ -22,10 +22,10 @@ namespace Unity.MLAgents.Inference
         TensorGenerator m_TensorGenerator;
         TensorApplier m_TensorApplier;
 
-        ModelAsset m_Model;
+        Unity.InferenceEngine.ModelAsset m_Model;
         string m_ModelName;
         InferenceDevice m_InferenceDevice;
-        Worker m_Engine;
+        Unity.InferenceEngine.Worker m_Engine;
         bool m_DeterministicInference;
         string[] m_OutputNames;
         IReadOnlyList<TensorProxy> m_InferenceInputs;
@@ -52,7 +52,7 @@ namespace Unity.MLAgents.Inference
         /// <exception cref="UnityAgentsException">Throws an error when the model is null
         /// </exception>
         public ModelRunner(
-            ModelAsset model,
+            Unity.InferenceEngine.ModelAsset model,
             ActionSpec actionSpec,
             InferenceDevice inferenceDevice,
             int seed = 0,
@@ -73,7 +73,7 @@ namespace Unity.MLAgents.Inference
                 // TODO check w/Alex about verbosity level
                 // D.logEnabled = m_Verbose;
 
-                sentisModel = ModelLoader.Load(model);
+                sentisModel = Unity.InferenceEngine.ModelLoader.Load(model);
                 sentisModelInfo = new SentisModelInfo(sentisModel, deterministicInference);
 
                 var failedCheck = SentisModelParamLoader.CheckModelVersion(
@@ -87,25 +87,25 @@ namespace Unity.MLAgents.Inference
                     }
                 }
 
-                BackendType executionDevice;
+                Unity.InferenceEngine.BackendType executionDevice;
                 // WorkerFactory.Type executionDevice;
                 switch (inferenceDevice)
                 {
                     case InferenceDevice.ComputeShader:
-                        executionDevice = BackendType.GPUCompute;
+                        executionDevice = Unity.InferenceEngine.BackendType.GPUCompute;
                         break;
                     case InferenceDevice.PixelShader:
-                        executionDevice = BackendType.GPUPixel;
+                        executionDevice = Unity.InferenceEngine.BackendType.GPUPixel;
                         break;
                     case InferenceDevice.Burst:
-                        executionDevice = BackendType.CPU;
+                        executionDevice = Unity.InferenceEngine.BackendType.CPU;
                         break;
                     case InferenceDevice.Default: // fallthrough
                     default:
-                        executionDevice = BackendType.CPU;
+                        executionDevice = Unity.InferenceEngine.BackendType.CPU;
                         break;
                 }
-                m_Engine = new Worker(sentisModel, executionDevice);
+                m_Engine = new Unity.InferenceEngine.Worker(sentisModel, executionDevice);
             }
             else
             {
@@ -134,7 +134,7 @@ namespace Unity.MLAgents.Inference
             get { return m_InferenceDevice; }
         }
 
-        public ModelAsset Model
+        public Unity.InferenceEngine.ModelAsset Model
         {
             get { return m_Model; }
         }
@@ -250,7 +250,7 @@ namespace Unity.MLAgents.Inference
             m_OrderedAgentsRequestingDecisions.Clear();
         }
 
-        public bool HasModel(ModelAsset other, InferenceDevice otherInferenceDevice)
+        public bool HasModel(Unity.InferenceEngine.ModelAsset other, InferenceDevice otherInferenceDevice)
         {
             return m_Model == other && m_InferenceDevice == otherInferenceDevice;
         }

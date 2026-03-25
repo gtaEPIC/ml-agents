@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System;
-using Unity.Sentis;
+
 using Unity.MLAgents.Inference.Utils;
 using Unity.MLAgents.Sensors;
 using static Unity.MLAgents.Inference.TensorProxy;
@@ -33,11 +33,11 @@ namespace Unity.MLAgents.Inference
         public void Generate(TensorProxy tensorProxy, int batchSize, IList<AgentInfoSensorsPair> infos)
         {
             tensorProxy.data?.Dispose();
-            var newTensorShape = new TensorShape(1, 1);
+            var newTensorShape = new Unity.InferenceEngine.TensorShape(1, 1);
             tensorProxy.data = TensorUtils.CreateEmptyTensor(newTensorShape, tensorProxy.DType);
             tensorProxy.data.CompleteAllPendingOperations();
 
-            ((Tensor<int>)tensorProxy.data)[0] = batchSize;
+            ((Unity.InferenceEngine.Tensor<int>)tensorProxy.data)[0] = batchSize;
         }
     }
 
@@ -55,11 +55,11 @@ namespace Unity.MLAgents.Inference
         {
             tensorProxy.shape = Array.Empty<int>();
             tensorProxy.data?.Dispose();
-            var newTensorShape = new TensorShape(1, 1);
+            var newTensorShape = new Unity.InferenceEngine.TensorShape(1, 1);
             tensorProxy.data = TensorUtils.CreateEmptyTensor(newTensorShape, tensorProxy.DType);
             tensorProxy.data.CompleteAllPendingOperations();
 
-            ((Tensor<int>)tensorProxy.data)[0] = 1;
+            ((Unity.InferenceEngine.Tensor<int>)tensorProxy.data)[0] = 1;
         }
     }
 
@@ -106,7 +106,7 @@ namespace Unity.MLAgents.Inference
 
                     for (var j = 0; j < memorySize; j++)
                     {
-                        ((Tensor<float>)tensorProxy.data)[agentIndex, 0, j] = 0;
+                        ((Unity.InferenceEngine.Tensor<float>)tensorProxy.data)[agentIndex, 0, j] = 0;
                     }
 
                     agentIndex++;
@@ -120,7 +120,7 @@ namespace Unity.MLAgents.Inference
                         break;
                     }
 
-                    ((Tensor<float>)tensorProxy.data)[agentIndex, 0, j] = memory[j];
+                    ((Unity.InferenceEngine.Tensor<float>)tensorProxy.data)[agentIndex, 0, j] = memory[j];
                 }
 
                 agentIndex++;
@@ -154,7 +154,7 @@ namespace Unity.MLAgents.Inference
                 {
                     for (var j = 0; j < actionSize; j++)
                     {
-                        ((Tensor<int>)tensorProxy.data)[agentIndex, j] = pastAction[j];
+                        ((Unity.InferenceEngine.Tensor<int>)tensorProxy.data)[agentIndex, j] = pastAction[j];
                     }
                 }
 
@@ -190,7 +190,7 @@ namespace Unity.MLAgents.Inference
                 for (var j = 0; j < maskSize; j++)
                 {
                     var isUnmasked = (maskList != null && maskList[j]) ? 0.0f : 1.0f;
-                    ((Tensor<float>)tensorProxy.data)[agentIndex, j] = isUnmasked;
+                    ((Unity.InferenceEngine.Tensor<float>)tensorProxy.data)[agentIndex, j] = isUnmasked;
                 }
 
                 agentIndex++;

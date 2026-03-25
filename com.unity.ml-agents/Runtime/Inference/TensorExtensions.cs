@@ -1,4 +1,4 @@
-using Unity.Sentis;
+using Unity.InferenceEngine;
 
 namespace Unity.MLAgents.Inference
 {
@@ -33,27 +33,27 @@ namespace Unity.MLAgents.Inference
 
     internal static class TensorShapeExtensions
     {
-        public static int Batch(this TensorShape shape)
+        public static int Batch(this Unity.InferenceEngine.TensorShape shape)
         {
             return shape.rank >= 1 ? shape[0] : 0;
         }
 
-        public static int Height(this TensorShape shape)
+        public static int Height(this Unity.InferenceEngine.TensorShape shape)
         {
             return shape.rank >= 4 ? shape[shape.rank - 2] : 0;
         }
 
-        public static int Width(this TensorShape shape)
+        public static int Width(this Unity.InferenceEngine.TensorShape shape)
         {
             return shape.rank >= 3 ? shape[shape.rank - 1] : 0;
         }
 
-        public static int Channels(this TensorShape shape)
+        public static int Channels(this Unity.InferenceEngine.TensorShape shape)
         {
             return shape.rank is >= 2 and < 4 ? shape[1] : shape.rank >= 4 ? shape[shape.rank - 3] : 0;
         }
 
-        public static int Index(this TensorShape shape, int n, int c, int h, int w)
+        public static int Index(this Unity.InferenceEngine.TensorShape shape, int n, int c, int h, int w)
         {
             int index =
                 n * shape.Height() * shape.Width() * shape.Channels() +

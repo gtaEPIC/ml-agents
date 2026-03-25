@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Unity.Sentis;
+
 using Unity.MLAgents.Actuators;
 
 
@@ -59,7 +59,7 @@ namespace Unity.MLAgents.Inference
                 return;
             }
 
-            var model = (Model)sentisModel;
+            var model = (Unity.InferenceEngine.Model)sentisModel;
             using var modelInfo = new SentisModelInfo(model, deterministicInference);
             if (!modelInfo.SupportsContinuousAndDiscrete)
             {

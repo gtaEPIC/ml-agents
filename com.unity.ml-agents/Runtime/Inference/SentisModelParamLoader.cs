@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Sentis;
+
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Sensors;
 using Unity.MLAgents.Policies;
@@ -124,7 +124,7 @@ namespace Unity.MLAgents.Inference
         /// deterministic. </param>
         /// <returns>A IEnumerable of the checks that failed</returns>
         public static IEnumerable<FailedCheck> CheckModel(
-            Model model,
+            Unity.InferenceEngine.Model model,
             BrainParameters brainParameters,
             ISensor[] sensors,
             ActuatorComponent[] actuatorComponents,
@@ -218,7 +218,7 @@ namespace Unity.MLAgents.Inference
         /// A IEnumerable of the checks that failed
         /// </returns>
         static IEnumerable<FailedCheck> CheckInputTensorPresenceLegacy(
-            Model model,
+            Unity.InferenceEngine.Model model,
             BrainParameters brainParameters,
             int memory,
             ISensor[] sensors
@@ -324,7 +324,7 @@ namespace Unity.MLAgents.Inference
         /// A IEnumerable of the checks that failed
         /// </returns>
         static IEnumerable<FailedCheck> CheckInputTensorPresence(
-            Model model,
+            Unity.InferenceEngine.Model model,
             BrainParameters brainParameters,
             int memory,
             ISensor[] sensors,
@@ -385,7 +385,7 @@ namespace Unity.MLAgents.Inference
         /// <returns>
         /// A IEnumerable of the checks that failed
         /// </returns>
-        static IEnumerable<FailedCheck> CheckOutputTensorPresence(Model model, int memory, bool deterministicInference = false)
+        static IEnumerable<FailedCheck> CheckOutputTensorPresence(Unity.InferenceEngine.Model model, int memory, bool deterministicInference = false)
         {
             using var modelInfo = new SentisModelInfo(model, deterministicInference);
             var failedModelChecks = new List<FailedCheck>();
@@ -516,7 +516,7 @@ namespace Unity.MLAgents.Inference
         /// <param name="observableAttributeTotalSize">Sum of the sizes of all ObservableAttributes.</param>
         /// <returns>A IEnumerable of the checks that failed</returns>
         static IEnumerable<FailedCheck> CheckInputTensorShapeLegacy(
-            Model model, BrainParameters brainParameters, ISensor[] sensors,
+            Unity.InferenceEngine.Model model, BrainParameters brainParameters, ISensor[] sensors,
             int observableAttributeTotalSize)
         {
             using var modelInfo = new SentisModelInfo(model);
@@ -655,7 +655,7 @@ namespace Unity.MLAgents.Inference
         /// <param name="observableAttributeTotalSize">Sum of the sizes of all ObservableAttributes.</param>
         /// <returns>A IEnumerable of the checks that failed</returns>
         static IEnumerable<FailedCheck> CheckInputTensorShape(
-            Model model, BrainParameters brainParameters, ISensor[] sensors,
+            Unity.InferenceEngine.Model model, BrainParameters brainParameters, ISensor[] sensors,
             int observableAttributeTotalSize)
         {
             using var modelInfo = new SentisModelInfo(model);
@@ -759,7 +759,7 @@ namespace Unity.MLAgents.Inference
         /// and BrainParameters.
         /// </returns>
         static IEnumerable<FailedCheck> CheckOutputTensorShape(
-            Model model,
+            Unity.InferenceEngine.Model model,
             BrainParameters brainParameters,
             ActuatorComponent[] actuatorComponents)
         {
@@ -809,7 +809,7 @@ namespace Unity.MLAgents.Inference
         /// check failed. If the check passed, returns null.
         /// </returns>
         static FailedCheck CheckDiscreteActionOutputShape(
-            BrainParameters brainParameters, ActuatorComponent[] actuatorComponents, Tensor<float> modelDiscreteBranches)
+            BrainParameters brainParameters, ActuatorComponent[] actuatorComponents, Unity.InferenceEngine.Tensor<float> modelDiscreteBranches)
         {
             var discreteActionBranches = brainParameters.ActionSpec.BranchSizes.ToList();
             foreach (var actuatorComponent in actuatorComponents)

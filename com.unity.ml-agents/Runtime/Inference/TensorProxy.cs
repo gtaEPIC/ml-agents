@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Sentis;
+using Unity.InferenceEngine;
 using Unity.MLAgents.Inference.Utils;
 using Unity.MLAgents.Policies;
 
@@ -30,11 +30,11 @@ namespace Unity.MLAgents.Inference
                 { TensorType.Integer, typeof(int) }
             };
 
-        static readonly Dictionary<TensorType, DataType> k_DTypeMap =
+        static readonly Dictionary<TensorType, Unity.InferenceEngine.DataType> k_DTypeMap =
             new Dictionary<TensorType, DataType>()
             {
-                { TensorType.FloatingPoint, Sentis.DataType.Float },
-                { TensorType.Integer, Sentis.DataType.Int }
+                { TensorType.FloatingPoint, Unity.InferenceEngine.DataType.Float },
+                { TensorType.Integer, Unity.InferenceEngine.DataType.Int }
             };
 
         public string name;
@@ -42,10 +42,10 @@ namespace Unity.MLAgents.Inference
 
         // Since Type is not serializable, we use the DisplayType for the Inspector
         public Type DataType => k_TypeMap[valueType];
-        public DataType DType => k_DTypeMap[valueType];
+        public Unity.InferenceEngine.DataType DType => k_DTypeMap[valueType];
         public int[] shape;
         public Tensor data;
-        public BackendType Device => data.dataOnBackend.backendType;
+        public Unity.InferenceEngine.BackendType Device => data.dataOnBackend.backendType;
 
         public long Height
         {
@@ -74,7 +74,7 @@ namespace Unity.MLAgents.Inference
 
         void Dispose()
         {
-            if (data.dataOnBackend.backendType != BackendType.CPU)
+            if (data.dataOnBackend.backendType != Unity.InferenceEngine.BackendType.CPU)
             {
                 data?.Dispose();
             }
@@ -93,27 +93,27 @@ namespace Unity.MLAgents.Inference
 
             tensor.data?.Dispose();
             tensor.shape[0] = batch;
-            var newTensorShape = new TensorShape(tensor.shape.Select(i => (int)i).ToArray());
+            var newTensorShape = new Unity.InferenceEngine.TensorShape(tensor.shape.Select(i => (int)i).ToArray());
             tensor.data = CreateEmptyTensor(newTensorShape, tensor.DType);
         }
 
-        public static Tensor CreateEmptyTensor(TensorShape shape, DataType dataType)
+        public static Tensor CreateEmptyTensor(Unity.InferenceEngine.TensorShape shape, Unity.InferenceEngine.DataType dataType)
         {
             Tensor tensor = null;
             switch (dataType)
             {
-                case DataType.Float:
-                    tensor = new Tensor<float>(shape);
+                case Unity.InferenceEngine.DataType.Float:
+                    tensor = new Unity.InferenceEngine.Tensor<float>(shape);
                     break;
-                case DataType.Int:
-                    tensor = new Tensor<int>(shape);
+                case Unity.InferenceEngine.DataType.Int:
+                    tensor = new Unity.InferenceEngine.Tensor<int>(shape);
                     break;
             }
 
             return tensor;
         }
 
-        internal static int[] TensorShapeFromSentis(TensorShape src)
+        internal static int[] TensorShapeFromSentis(Unity.InferenceEngine.TensorShape src)
         {
             if (src.rank == 2)
             {
@@ -135,7 +135,7 @@ namespace Unity.MLAgents.Inference
             {
                 // name = nameOverride ?? src.name,
                 name = nameOverride ?? "",
-                valueType = src.dataType == DataType.Float
+                valueType = src.dataType == Unity.InferenceEngine.DataType.Float
                     ? TensorProxy.TensorType.FloatingPoint
                     : TensorProxy.TensorType.Integer,
                 shape = shape,
@@ -163,7 +163,7 @@ namespace Unity.MLAgents.Inference
                 {
                     for (var c = 0; c < channels; c++)
                     {
-                        ((Tensor<float>)tensorProxy.data)[batch, c, h, w] = fillValue;
+                        ((Unity.InferenceEngine.Tensor<float>)tensorProxy.data)[batch, c, h, w] = fillValue;
                     }
                 }
             }
@@ -197,7 +197,7 @@ namespace Unity.MLAgents.Inference
 
             for (var i = 0; i < tensorProxy.data.Length(); i++)
             {
-                ((Tensor<float>)tensorProxy.data)[i] = (float)randomNormal.NextDouble();
+                ((Unity.InferenceEngine.Tensor<float>)tensorProxy.data)[i] = (float)randomNormal.NextDouble();
             }
         }
     }

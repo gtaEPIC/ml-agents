@@ -3,7 +3,7 @@
 using System.Collections;
 using UnityEngine;
 using Unity.MLAgents;
-using Unity.Sentis;
+
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Sensors;
 using Unity.MLAgentsExamples;
@@ -14,11 +14,11 @@ public class WallJumpAgent : Agent
     // Depending on this value, the wall will have different height
     int m_Configuration;
     // Brain to use when no wall is present
-    public ModelAsset noWallBrain;
+    public Unity.InferenceEngine.ModelAsset noWallBrain;
     // Brain to use when a jumpable wall is present
-    public ModelAsset smallWallBrain;
+    public Unity.InferenceEngine.ModelAsset smallWallBrain;
     // Brain to use when a wall requiring a block to jump over is present
-    public ModelAsset bigWallBrain;
+    public Unity.InferenceEngine.ModelAsset bigWallBrain;
 
     public GameObject ground;
     public GameObject spawnArea;
@@ -152,8 +152,8 @@ public class WallJumpAgent : Agent
         var velocityTarget = Time.fixedDeltaTime * targetVel * moveToPos;
         if (float.IsNaN(velocityTarget.x) == false)
         {
-            rb.velocity = Vector3.MoveTowards(
-                rb.velocity, velocityTarget, maxVel);
+            rb.linearVelocity = Vector3.MoveTowards(
+                rb.linearVelocity, velocityTarget, maxVel);
         }
     }
 
@@ -300,7 +300,7 @@ public class WallJumpAgent : Agent
     void ResetBlock(Rigidbody blockRb)
     {
         blockRb.transform.position = GetRandomSpawnPos();
-        blockRb.velocity = Vector3.zero;
+        blockRb.linearVelocity = Vector3.zero;
         blockRb.angularVelocity = Vector3.zero;
     }
 
@@ -310,7 +310,7 @@ public class WallJumpAgent : Agent
         transform.localPosition = new Vector3(
             18 * (Random.value - 0.5f), 1, -12);
         m_Configuration = Random.Range(0, 5);
-        m_AgentRb.velocity = default(Vector3);
+        m_AgentRb.linearVelocity = default(Vector3);
     }
 
     void FixedUpdate()

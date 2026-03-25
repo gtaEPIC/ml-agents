@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Sentis;
+using Unity.InferenceEngine;
 using FailedCheck = Unity.MLAgents.Inference.SentisModelParamLoader.FailedCheck;
 
 namespace Unity.MLAgents.Inference
@@ -23,8 +23,8 @@ namespace Unity.MLAgents.Inference
         public bool SupportsContinuousAndDiscrete;
         public int ContinuousOutputSize;
         public int DiscreteOutputSize;
-        Worker m_Worker;
-        Model m_Model;
+        Unity.InferenceEngine.Worker m_Worker;
+        Unity.InferenceEngine.Model m_Model;
         bool m_DeterministicInference;
         Dictionary<string, Tensor> m_ModelInputTensors;
         Dictionary<string, Tensor> m_ModelOutputTensors;
@@ -34,12 +34,12 @@ namespace Unity.MLAgents.Inference
         /// </summary>
         /// <param name="model">The Sentis Model</param>
         /// <param name="deterministicInference">Whether to use deterministic inference.</param>
-        public SentisModelInfo(Model model, bool deterministicInference = false)
+        public SentisModelInfo(Unity.InferenceEngine.Model model, bool deterministicInference = false)
         {
             m_ModelOutputTensors = new Dictionary<string, Tensor>();
             m_Model = model;
             m_DeterministicInference = deterministicInference;
-            m_Worker = new Worker(m_Model, DeviceType.CPU);
+            m_Worker = new Unity.InferenceEngine.Worker(m_Model, Unity.InferenceEngine.DeviceType.CPU);
             var inputTensors = GetInputTensors();
             m_ModelInputTensors = PrepareInputs(inputTensors);
             foreach (var kv in m_ModelInputTensors)
@@ -57,7 +57,7 @@ namespace Unity.MLAgents.Inference
             for (var i = 0; i < infInputs.Count; i++)
             {
                 var inp = infInputs[i];
-                var newTensorShape = new TensorShape(inp.shape.Select(i => (int)i).ToArray());
+                var newTensorShape = new Unity.InferenceEngine.TensorShape(inp.shape.Select(i => (int)i).ToArray());
                 inp.data = TensorUtils.CreateEmptyTensor(newTensorShape, inp.DType);
                 TensorUtils.FillTensorBatch(inp, 0, 0f);
                 inputs[inp.name] = inp.data;
@@ -98,9 +98,9 @@ namespace Unity.MLAgents.Inference
         /// Gets the Discrete Action Output Shape as a Tensor.
         /// </summary>
         /// <returns>`Tensor` representation of the discret Action Ouptut Shape.</returns>
-        public Tensor<float> GetDiscreteActionOutputShape()
+        public Unity.InferenceEngine.Tensor<float> GetDiscreteActionOutputShape()
         {
-            return (Tensor<float>)GetTensorByName(TensorNames.DiscreteActionOutputShape);
+            return (Unity.InferenceEngine.Tensor<float>)GetTensorByName(TensorNames.DiscreteActionOutputShape);
         }
 
         void CacheModelInfo()
@@ -178,7 +178,7 @@ namespace Unity.MLAgents.Inference
             var tensor = GetTensorByName(name);
             var tensorAsInt = 0;
             if (tensor != null)
-                tensorAsInt = (int)((Tensor<float>)tensor)[0];
+                tensorAsInt = (int)((Unity.InferenceEngine.Tensor<float>)tensor)[0];
             return tensorAsInt;
         }
 
@@ -237,7 +237,7 @@ namespace Unity.MLAgents.Inference
                 return false;
             if (!CheckSupportsContinuousAndDiscrete())
             {
-                return ((Tensor<int>)GetTensorByName(TensorNames.IsContinuousControlDeprecated))[0] > 0;
+                return ((Unity.InferenceEngine.Tensor<int>)GetTensorByName(TensorNames.IsContinuousControlDeprecated))[0] > 0;
             }
             bool hasStochasticOutput = !m_DeterministicInference &&
                 OutputsContainName(m_Model.outputs, TensorNames.ContinuousActionOutput);
@@ -248,7 +248,7 @@ namespace Unity.MLAgents.Inference
                 GetTensorByNameAsInt(TensorNames.ContinuousActionOutputShape) > 0;
         }
 
-        static bool OutputsContainName(List<Model.Output> outputs, string name)
+        static bool OutputsContainName(List<Unity.InferenceEngine.Model.Output> outputs, string name)
         {
             foreach (var output in outputs)
             {
@@ -267,12 +267,12 @@ namespace Unity.MLAgents.Inference
                 return 0;
             if (!CheckSupportsContinuousAndDiscrete())
             {
-                return ((Tensor<int>)GetTensorByName(TensorNames.IsContinuousControlDeprecated))[0] > 0 ? ((Tensor<int>)GetTensorByName(TensorNames.ActionOutputShapeDeprecated))[0] : 0;
+                return ((Unity.InferenceEngine.Tensor<int>)GetTensorByName(TensorNames.IsContinuousControlDeprecated))[0] > 0 ? ((Unity.InferenceEngine.Tensor<int>)GetTensorByName(TensorNames.ActionOutputShapeDeprecated))[0] : 0;
             }
             else
             {
                 var continuousOutputShape = GetTensorByName(TensorNames.ContinuousActionOutputShape);
-                return continuousOutputShape == null ? 0 : (int)((Tensor<float>)continuousOutputShape)[0];
+                return continuousOutputShape == null ? 0 : (int)((Unity.InferenceEngine.Tensor<float>)continuousOutputShape)[0];
             }
         }
 
@@ -293,7 +293,7 @@ namespace Unity.MLAgents.Inference
                 return false;
             if (!CheckSupportsContinuousAndDiscrete())
             {
-                return ((Tensor<int>)GetTensorByName(TensorNames.IsContinuousControlDeprecated))[0] == 0;
+                return ((Unity.InferenceEngine.Tensor<int>)GetTensorByName(TensorNames.IsContinuousControlDeprecated))[0] == 0;
             }
             else
             {
@@ -312,7 +312,7 @@ namespace Unity.MLAgents.Inference
                 return 0;
             if (!CheckSupportsContinuousAndDiscrete())
             {
-                return ((Tensor<int>)GetTensorByName(TensorNames.IsContinuousControlDeprecated))[0] > 0 ? 0 : ((Tensor<int>)GetTensorByName(TensorNames.ActionOutputShapeDeprecated))[0];
+                return ((Unity.InferenceEngine.Tensor<int>)GetTensorByName(TensorNames.IsContinuousControlDeprecated))[0] > 0 ? 0 : ((Unity.InferenceEngine.Tensor<int>)GetTensorByName(TensorNames.ActionOutputShapeDeprecated))[0];
             }
             var discreteOutputShape = GetTensorByName(TensorNames.DiscreteActionOutputShape);
             if (discreteOutputShape == null)
@@ -322,7 +322,7 @@ namespace Unity.MLAgents.Inference
             int result = 0;
             for (int i = 0; i < discreteOutputShape.Length(); i++)
             {
-                result += (int)((Tensor<float>)discreteOutputShape)[i];
+                result += (int)((Unity.InferenceEngine.Tensor<float>)discreteOutputShape)[i];
             }
             return result;
         }
